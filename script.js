@@ -1,21 +1,3 @@
-/* ====== KONFIGURASI ====== */
-const SHEET_URL = "GANTI_DENGAN_URL_APPS_SCRIPT"; // URL Web App Google Apps Script
-const WEDDING_DATE = new Date("2027-02-14T08:00:00+07:00"); // ganti sesuai tanggal akad
-const STORE_KEY = "ucapan-icha-ryan";
-
-const $ = (id) => document.getElementById(id);
-const cover = $("cover"), slides = $("slides"), bgm = $("bgm"), musicBtn = $("musicBtn");
-
-/* ====== BUKA UNDANGAN ====== */
-$("openBtn").addEventListener("click", () => {
-  slides.hidden = false;
-  cover.classList.add("hide");
-  musicBtn.hidden = false;
-  bgm.play().then(() => musicBtn.classList.add("playing")).catch(() => {});
-  setTimeout(() => cover.remove(), 1500);
-  observeSlides();
-
-
 /* ===== GANTI DATA DI SINI ===== */
 const SHEET_URL = ""; // tempel URL Web App Apps Script
 const DATA = {
@@ -28,6 +10,19 @@ const DATA = {
   rekening:"Bank BCA 1234567890 a.n. Aisyah Putri"
 };
 const WAKTU_ACARA = "2027-02-14T08:00:00+07:00";
+
+/* Apps Script (Extensions > Apps Script di Google Sheets), lalu
+   Deploy > Web app > Execute as: Me, Access: Anyone
+
+function doPost(e){
+  const d = JSON.parse(e.postData.contents);
+  const aman = v => /^[=+\-@]/.test(String(v)) ? "'" + v : v;
+  SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
+    .appendRow([d.waktu, d.nama, d.hadir, d.jumlah, d.pesan].map(aman));
+  return ContentService.createTextOutput("ok");
+}
+*/
+
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 $$('[data-k]').forEach(e => e.textContent = DATA[e.dataset.k]);
 $$('[data-map]').forEach(a => a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(DATA[a.dataset.map]));
@@ -99,3 +94,4 @@ $('#rsvp').onsubmit = async e => {
   }
   btn.disabled = false;
 };
+
