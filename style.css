@@ -1,0 +1,122 @@
+:root{--brown:#4a2410;--gold:#e8c46a;--cream:#f6e3b4;--peach:#f0d7a6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Cormorant Garamond',serif;color:var(--brown);background:#2a1408;overflow:hidden}
+.bg-blur{position:fixed;inset:-40px;background:url(cover2-wayang.jpg) center/cover;filter:blur(28px) brightness(.8);z-index:0}
+.phone{position:relative;z-index:1;max-width:430px;height:100dvh;margin:0 auto;overflow:hidden;background:var(--peach);box-shadow:0 0 40px rgba(0,0,0,.5)}
+
+/* ================= COVER ================= */
+.cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(#f3dcae,#ecd09a);transition:transform 1.4s ease,opacity 1.4s ease;z-index:5}
+.cover.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
+.art{position:relative;height:100%;aspect-ratio:736/1308;max-width:100%}
+.layer{position:absolute;inset:0;background:url(cover2-wayang.jpg) 0 0/100% 100%;opacity:0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+
+/* Layer 0: POLOS = gunungan + kipas + judul aksara (detik 0 - 1.5) */
+.base-gun{clip-path:polygon(56% 14%,64% 22%,94% 52%,96% 80%,86% 82%,24% 81%,17% 62%,18% 52%,45% 20%);
+  transform-origin:50% 50%;animation:intro 1.5s ease-out both,breathe 4s ease-in-out 6s infinite}
+.base-top{-webkit-mask-image:radial-gradient(ellipse 20% 5.5% at 55% 8%,#000 70%,transparent 100%),radial-gradient(ellipse 22% 8.5% at 80% 13%,#000 70%,transparent 100%);
+  mask-image:radial-gradient(ellipse 20% 5.5% at 55% 8%,#000 70%,transparent 100%),radial-gradient(ellipse 22% 8.5% at 80% 13%,#000 70%,transparent 100%);
+  animation:intro 1.5s ease-out both}
+
+/* Mega mendung & awan (detik 1.5 - 2.5) */
+.cloud-l{-webkit-mask-image:radial-gradient(ellipse 26% 8% at 22% 14%,#000 65%,transparent 100%),radial-gradient(ellipse 25% 17% at 24% 33%,#000 65%,transparent 100%);
+  mask-image:radial-gradient(ellipse 26% 8% at 22% 14%,#000 65%,transparent 100%),radial-gradient(ellipse 25% 17% at 24% 33%,#000 65%,transparent 100%);
+  animation:fromLeft 1s ease-out 1.5s both,driftL 7s ease-in-out 6s infinite}
+.cloud-r{-webkit-mask-image:radial-gradient(ellipse 24% 6.5% at 79% 29%,#000 65%,transparent 100%);
+  mask-image:radial-gradient(ellipse 24% 6.5% at 79% 29%,#000 65%,transparent 100%);
+  animation:fromRight 1s ease-out 1.7s both,driftR 8s ease-in-out 6s infinite}
+
+/* Wayang kiri lalu kanan (detik 2.5 - 4) */
+.wayang-l{-webkit-mask-image:radial-gradient(ellipse 28% 24% at 22% 80%,#000 65%,transparent 100%);
+  mask-image:radial-gradient(ellipse 28% 24% at 22% 80%,#000 65%,transparent 100%);
+  transform-origin:22% 100%;animation:pop .75s ease-out 2.5s both}
+.wayang-r{-webkit-mask-image:radial-gradient(ellipse 28% 24% at 78% 80%,#000 65%,transparent 100%);
+  mask-image:radial-gradient(ellipse 28% 24% at 78% 80%,#000 65%,transparent 100%);
+  transform-origin:78% 100%;animation:pop .75s ease-out 3.25s both}
+
+/* Ornamen bawah & bunga (detik 4 - 5) */
+.orn{-webkit-mask-image:radial-gradient(ellipse 24% 12% at 50% 92%,#000 65%,transparent 100%);
+  mask-image:radial-gradient(ellipse 24% 12% at 50% 92%,#000 65%,transparent 100%);
+  transform-origin:50% 100%;animation:fadeUp 1s ease-out 4s both,sway 5s ease-in-out 6s infinite}
+
+/* Teks (detik 5 - 6) */
+.cover-text{position:absolute;left:0;right:0;top:37%;text-align:center;color:var(--cream);text-shadow:0 2px 8px #000,0 0 18px rgba(0,0,0,.7)}
+.c-sub{font-size:20px;letter-spacing:2px;animation:blurUp .8s ease-out 5s both}
+.c-name{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(46px,16vw,68px);line-height:1.1;color:var(--gold);animation:blurUp .8s ease-out 5.3s both}
+.c-btn{font-family:inherit;font-size:18px;font-weight:600;padding:10px 26px;margin-top:22px;border:1.5px solid var(--gold);border-radius:30px;background:var(--brown);color:var(--gold);cursor:pointer;text-shadow:none}
+.cover-text .c-btn{animation:blurUp .8s ease-out 5.6s both}
+.c-btn:hover{background:#6a3418}
+
+@keyframes intro{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+@keyframes fromLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes fromRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
+@keyframes blurUp{from{opacity:0;transform:translateY(24px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+@keyframes driftL{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+@keyframes driftR{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ================= SLIDES ================= */
+.slides{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 30px;background-size:cover;background-position:center;background-color:var(--peach)}
+.s-couple{background-image:url(latarfotomempelai.png);padding:25dvh 17% 25dvh 19%}
+.s-top{background-image:url(isi3-wayang.jpg);justify-content:flex-start;padding-top:27dvh}
+.s-sun{background-image:url(isi4-wayang.png);justify-content:flex-start;padding-top:16dvh}
+.s-bot{background-image:url(isi2-wayang.png);justify-content:flex-start;padding-top:11dvh}
+.s-end{background-image:url(cover1-wayang.jpg);color:var(--cream);text-shadow:0 2px 8px #000}
+.s-end .script{color:var(--gold)}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1.5s ease var(--d,0s),transform 1.5s ease var(--d,0s)}
+.slide.in .reveal{opacity:1;transform:none}
+
+.ar{font-family:'Amiri',serif;font-size:22px;line-height:1.8;margin-bottom:6px}
+.small,.salam,.qs{font-size:14px;line-height:1.35;margin-bottom:8px}
+.salam{font-weight:600}
+.ayat{font-size:13.5px;line-height:1.4;font-style:italic;margin-bottom:6px}
+.qs{font-weight:600}
+.script{font-family:'Great Vibes',cursive;font-size:42px;line-height:1.15;margin-bottom:14px;color:var(--brown)}
+.script.big{font-size:54px}
+.info{font-size:19px;line-height:1.45;margin-bottom:14px}
+.float{animation:bob 4s ease-in-out infinite}
+.f2{animation-delay:.8s}
+
+.pair{display:flex;gap:10px;width:100%}
+.s-couple .script{font-size:34px;margin-bottom:8px}
+.s-couple .nm{font-size:30px;margin-top:4px}
+.s-couple figcaption{font-size:12px}
+.pair figure{flex:1}
+.arch{aspect-ratio:3/4.2;border-radius:999px 999px 14px 14px;overflow:hidden;border:3px solid var(--gold);background:#000}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.nm{font-family:'Great Vibes',cursive;font-weight:400;font-size:38px;margin-top:8px;color:var(--brown)}
+figcaption{font-size:14px;line-height:1.3}
+
+.count{display:flex;gap:10px;margin-top:10px}
+.count div{background:rgba(74,36,16,.88);color:var(--gold);border-radius:12px;padding:12px 6px;width:70px}
+.count b{display:block;font-size:30px;font-weight:600}
+.count span{font-size:14px}
+
+.qr{border:2px dashed var(--brown);width:200px;height:200px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.55);margin-bottom:14px}
+.qr img{width:180px;height:180px;object-fit:contain}
+
+.form{display:flex;flex-direction:column;gap:10px;width:100%}
+.form input,.form select,.form textarea{font-family:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--brown);border-radius:10px;background:rgba(255,248,230,.9);color:var(--brown)}
+.form .c-btn{margin-top:4px}
+.status{font-size:17px;font-weight:600;min-height:22px}
+
+.wishes{width:100%;max-height:58dvh;overflow-y:auto;text-align:left;display:flex;flex-direction:column;gap:10px}
+.wish{background:rgba(255,248,230,.85);border-left:4px solid var(--brown);border-radius:8px;padding:8px 12px;font-size:16px;line-height:1.35}
+.wish b{font-size:17px}
+.badge{font-size:13px;padding:1px 8px;border-radius:10px;margin-left:6px;background:var(--brown);color:var(--gold)}
+.badge.no{background:#8a5a3a;color:#fff}
+.empty{text-align:center;font-size:16px}
+
+/* ================= MUSIK ================= */
+.music{position:fixed;bottom:18px;right:max(14px,calc(50vw - 215px + 14px));z-index:10;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:var(--brown);color:var(--gold);font-size:22px;cursor:pointer}
+.music.playing{animation:spin 4s linear infinite}
+
+@media (prefers-reduced-motion:reduce){.float,.music.playing{animation:none}}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding of Icha &amp; Ryan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&family=Amiri&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-blur"></div>
+
+<main class="phone">
+
+  <!-- ===== COVER (animasi 6 detik) ===== -->
+  <section id="cover" class="cover">
+    <div class="art">
+      <div class="layer base-gun"></div>
+      <div class="layer base-top"></div>
+      <div class="layer cloud-l"></div>
+      <div class="layer cloud-r"></div>
+      <div class="layer wayang-l"></div>
+      <div class="layer wayang-r"></div>
+      <div class="layer orn"></div>
+      <div class="cover-text">
+        <p class="c-sub">The Wedding of</p>
+        <h1 class="c-name">Icha &amp; Ryan</h1>
+        <button id="openBtn" class="c-btn">Buka Undangan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ISI UNDANGAN (slide) ===== -->
+  <div id="slides" class="slides" hidden>
+
+    <section class="slide s-top">
+      <p class="ar reveal" style="--d:0s">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="small reveal" style="--d:.3s">Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang</p>
+      <p class="salam reveal" style="--d:.6s">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+      <p class="ayat reveal" style="--d:.9s">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+      <p class="qs reveal" style="--d:1.2s">QS. Ar-Rum: 21</p>
+    </section>
+
+    <section class="slide s-couple">
+      <p class="script reveal" style="--d:0s">With Love</p>
+      <div class="pair">
+        <figure class="reveal" style="--d:.3s">
+          <div class="arch"><img src="foto3.jpg" alt="Mempelai wanita"></div>
+          <h2 class="nm float">Icha</h2>
+          <figcaption>Mempelai Wanita</figcaption>
+        </figure>
+        <figure class="reveal" style="--d:.7s">
+          <div class="arch"><img src="foto4.jpg" alt="Mempelai pria"></div>
+          <h2 class="nm float f2">Ryan</h2>
+          <figcaption>Mempelai Pria</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide s-sun">
+      <h2 class="script reveal" style="--d:0s">Menuju Hari Bahagia</h2>
+      <div class="count reveal" style="--d:.4s">
+        <div><b id="cd-d">0</b><span>Hari</span></div>
+        <div><b id="cd-h">0</b><span>Jam</span></div>
+        <div><b id="cd-m">0</b><span>Menit</span></div>
+        <div><b id="cd-s">0</b><span>Detik</span></div>
+      </div>
+    </section>
+
+    <section class="slide s-top">
+      <h2 class="script reveal" style="--d:0s">Akad Nikah</h2>
+      <p class="info reveal" style="--d:.4s"><b>Minggu, 14 Februari 2027</b><br>Pukul 08.00 WIB – selesai<br><br>Lokasi acara<br>Alamat lengkap tempat akad nikah</p>
+    </section>
+
+    <section class="slide s-top">
+      <h2 class="script reveal" style="--d:0s">Resepsi</h2>
+      <p class="info reveal" style="--d:.4s"><b>Minggu, 14 Februari 2027</b><br>Pukul 11.00 – 14.00 WIB<br><br>Lokasi acara<br>Alamat lengkap tempat resepsi</p>
+    </section>
+
+    <section class="slide s-bot">
+      <h2 class="script reveal" style="--d:0s">Wedding Gift</h2>
+      <p class="info reveal" style="--d:.3s">Ingin memberikan kado?<br>Berikut kode QR untuk transfer</p>
+      <div class="qr reveal" style="--d:.6s"><img src="qr-kamu.png" alt="Kode QR transfer" width="180" height="180"></div>
+      <p class="info reveal" style="--d:.9s"><b>Bank … 1234567890</b><br>a.n. Nama Pemilik Rekening</p>
+    </section>
+
+    <section class="slide s-bot">
+      <h2 class="script reveal" style="--d:0s">RSVP</h2>
+      <form id="rsvpForm" class="form reveal" style="--d:.3s">
+        <input id="f-nama" type="text" placeholder="Nama" required>
+        <select id="f-hadir" required>
+          <option value="" disabled selected>Konfirmasi Kehadiran</option>
+          <option>Hadir</option><option>Tidak Hadir</option>
+        </select>
+        <select id="f-jumlah" required>
+          <option value="" disabled selected>Jumlah Tamu</option>
+          <option>0</option><option>1</option><option>2</option>
+        </select>
+        <textarea id="f-pesan" rows="3" placeholder="Pesan (opsional)"></textarea>
+        <button type="submit" class="c-btn">Kirim RSVP</button>
+        <p id="rsvpStatus" class="status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="slide s-bot">
+      <h2 class="script reveal" style="--d:0s">Ucapan Tamu</h2>
+      <p class="info reveal" style="--d:.3s"><b id="wishCount">0 ucapan</b></p>
+      <div id="wishList" class="wishes reveal" style="--d:.5s"></div>
+    </section>
+
+    <section class="slide s-end">
+      <p class="info reveal" style="--d:0s">Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+      <h2 class="script big float reveal" style="--d:.5s">Terima Kasih</h2>
+      <p class="info reveal" style="--d:1s">Wassalamu’alaikum Warahmatullahi Wabarakatuh<br><br><b class="float">Icha &amp; Ryan</b></p>
+    </section>
+  </div>
+</main>
+
+<button id="musicBtn" class="music" aria-label="Putar atau jeda musik" hidden>♪</button>
+<audio id="bgm" src="Kebogiro-Penganten.mp3" loop preload="auto"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
