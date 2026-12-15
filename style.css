@@ -1,0 +1,68 @@
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.mini-btn,
+.map-btn,
+.ig-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid rgba(120, 68, 24, 0.35);
+  background: rgba(255, 250, 240, 0.85);
+  color: #4a260c;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.map-btn {
+  background: #6b3a14;
+  color: #fffaf0;
+  border-color: #6b3a14;
+  font-weight: 600;
+}
+
+.ig-btn {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.mini-btn:hover,
+.map-btn:hover,
+.ig-btn:hover {
+  transform: translateY(-1px);
+}
+
+.loc-title {
+  margin-top: 10px;
+}
+
+.wish-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 250, 240, 0.75);
+  border: 1px solid rgba(120, 68, 24, 0.18);
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.wish-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.wish-msg {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+}
